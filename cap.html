@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>reCAPTCHA</title>
+    <!-- Correct reCAPTCHA script URL -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body style="background-color: aqua;">
+<h1>Hello world</h1>
+<div style="height: 60px;"></div>
+
+<!-- Your reCAPTCHA form -->
+<form action="?" method="POST">
+    <div class="g-recaptcha"
+         data-sitekey="6LduLIQqAAAAAGEdMBFvVIPJoFESNSVZxnarVTTm"
+         data-callback="captchaCallback"></div>
+</form>
+
+<script>
+    // Callback function triggered once user passes reCAPTCHA
+    function captchaCallback(response) {
+        console.log("Captcha response: " + response);
+
+        // Send the response token to your backend or handle it as needed
+        if (typeof Captcha !== "undefined") {
+            // Assuming you want to send the response to Flutter or a backend
+            Captcha.postMessage(response);
+        }
+
+        // Optionally, show feedback to user
+        alert("Captcha completed successfully!");
+    }
+</script>
+</body>
+</html>

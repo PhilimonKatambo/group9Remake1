@@ -1,0 +1,44 @@
+import "package:flutter/material.dart";
+import 'upload.dart';
+import 'login.dart';
+import 'Register.dart';
+import 'anotherInterface.dart';
+import 'diagnosis_page.dart';
+import 'diagnosis2.dart';
+
+void main() => runApp(MaterialApp(
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const LoginPage(),
+        'register':(context)=>const Register(),
+      },
+  onGenerateRoute: (settings){
+        if(settings.name=="homepage"){
+          final Map<String,dynamic> args=settings.arguments as Map<String,dynamic>;
+          return MaterialPageRoute(builder: (context){
+            return nav(
+              user: args["name"]
+            );
+          });
+        }
+
+        if(settings.name=="diagnosis"){
+          final Map<String,dynamic> args=settings.arguments as Map<String,dynamic>;
+          return MaterialPageRoute(builder: (context){
+            return DiagnosisScreen(
+                details: args
+            );
+          });
+        }
+
+        if(settings.name=="diagnosis2"){
+          final Map<String,dynamic> args=settings.arguments as Map<String,dynamic>;
+          return MaterialPageRoute(builder: (context){
+            return DiagnosisS(
+                details: args
+            );
+          });
+        }
+  },
+  debugShowCheckedModeBanner: false,
+    ));
